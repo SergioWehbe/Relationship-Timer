@@ -11,27 +11,37 @@
     html, body { height: 100%; }
     body {
       margin: 0;
-      display: grid;
-      place-items: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
       background: #0b0c10;
       color: #e5e7eb;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, "Apple Color Emoji", "Segoe UI Emoji";
     }
     .page-title {
-      position: fixed;
-      top: 1.25rem;
-      left: 50%;
-      transform: translateX(-50%);
-      margin: 0;
+      margin: 0 0 1rem;
+      position: relative;
+      top: -5rem;
       text-align: center;
       font-size: clamp(28px, 4vw, 56px);
       line-height: 1.1;
     }
     #timer {
-      font-size: xx-large;
       line-height: 1.2;
       font-variant-numeric: tabular-nums;
     }
+    .timer-row {
+      font-size: 1rem;
+      flex-wrap: nowrap;
+      justify-content: center;
+    }
+    .timer-row.years { font-size: clamp(56px, 8.5vw, 120px); }
+    .timer-row.months { font-size: clamp(42px, 6.5vw, 88px); }
+    .timer-row.days { font-size: clamp(32px, 5vw, 64px); }
+    .timer-row.hours { font-size: clamp(25px, 4vw, 48px); }
+    .timer-row.minutes { font-size: clamp(20px, 3.2vw, 36px); }
+    .timer-row.seconds { font-size: clamp(16px, 2.4vw, 26px); }
     .timer-value { text-align: right; }
     .timer-label { text-align: left; }
     .label {
@@ -47,29 +57,29 @@
   <h1 class="page-title">How long has it been so far?</h1>
   <main aria-live="polite" aria-atomic="true">
     <div id="timer" role="timer" aria-live="polite" aria-atomic="true">
-      <div class="row justify-content-center align-items-baseline g-2">
-        <div id="yearsValue" class="col-5 text-end timer-value">0</div>
-        <div class="col text-start timer-label">years</div>
+      <div class="row justify-content-center align-items-baseline g-2 timer-row years">
+        <div id="yearsValue" class="col-auto text-end timer-value">0</div>
+        <div class="col-auto text-start timer-label">years</div>
       </div>
-      <div class="row justify-content-center align-items-baseline g-2">
-        <div id="monthsValue" class="col-5 text-end timer-value">0</div>
-        <div class="col text-start timer-label">months</div>
+      <div class="row justify-content-center align-items-baseline g-2 timer-row months">
+        <div id="monthsValue" class="col-auto text-end timer-value">0</div>
+        <div class="col-auto text-start timer-label">months</div>
       </div>
-      <div class="row justify-content-center align-items-baseline g-2">
-        <div id="daysValue" class="col-5 text-end timer-value">0</div>
-        <div class="col text-start timer-label">days</div>
+      <div class="row justify-content-center align-items-baseline g-2 timer-row days">
+        <div id="daysValue" class="col-auto text-end timer-value">0</div>
+        <div class="col-auto text-start timer-label">days</div>
       </div>
-      <div class="row justify-content-center align-items-baseline g-2">
-        <div id="hoursValue" class="col-5 text-end timer-value">0</div>
-        <div class="col text-start timer-label">hours</div>
+      <div class="row justify-content-center align-items-baseline g-2 timer-row hours">
+        <div id="hoursValue" class="col-auto text-end timer-value">0</div>
+        <div class="col-auto text-start timer-label">hours</div>
       </div>
-      <div class="row justify-content-center align-items-baseline g-2">
-        <div id="minutesValue" class="col-5 text-end timer-value">0</div>
-        <div class="col text-start timer-label">minutes</div>
+      <div class="row justify-content-center align-items-baseline g-2 timer-row minutes">
+        <div id="minutesValue" class="col-auto text-end timer-value">0</div>
+        <div class="col-auto text-start timer-label">minutes</div>
       </div>
-      <div class="row justify-content-center align-items-baseline g-2">
-        <div id="secondsValue" class="col-5 text-end timer-value">0</div>
-        <div class="col text-start timer-label">seconds</div>
+      <div class="row justify-content-center align-items-baseline g-2 timer-row seconds">
+        <div id="secondsValue" class="col-auto text-end timer-value">0</div>
+        <div class="col-auto text-start timer-label">seconds</div>
       </div>
     </div>
     <span class="label">Since 20 Decembre 2019 at 6 PM</span>
