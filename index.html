@@ -1,0 +1,150 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <title>Upward Timer</title>
+  <style>
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      display: grid;
+      place-items: center;
+      background: #0b0c10;
+      color: #e5e7eb;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+    .page-title {
+      position: fixed;
+      top: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%);
+      margin: 0;
+      text-align: center;
+      font-size: clamp(28px, 4vw, 56px);
+      line-height: 1.1;
+    }
+    #timer {
+      font-size: xx-large;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+    }
+    .timer-value { text-align: right; }
+    .timer-label { text-align: left; }
+    .label {
+      display: block;
+      text-align: center;
+      font-size: clamp(12px, 2vw, 20px);
+      opacity: 0.75;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <h1 class="page-title">How long has it been so far?</h1>
+  <main aria-live="polite" aria-atomic="true">
+    <div id="timer" role="timer" aria-live="polite" aria-atomic="true">
+      <div class="row justify-content-center align-items-baseline g-2">
+        <div id="yearsValue" class="col-5 text-end timer-value">0</div>
+        <div class="col text-start timer-label">years</div>
+      </div>
+      <div class="row justify-content-center align-items-baseline g-2">
+        <div id="monthsValue" class="col-5 text-end timer-value">0</div>
+        <div class="col text-start timer-label">months</div>
+      </div>
+      <div class="row justify-content-center align-items-baseline g-2">
+        <div id="daysValue" class="col-5 text-end timer-value">0</div>
+        <div class="col text-start timer-label">days</div>
+      </div>
+      <div class="row justify-content-center align-items-baseline g-2">
+        <div id="hoursValue" class="col-5 text-end timer-value">0</div>
+        <div class="col text-start timer-label">hours</div>
+      </div>
+      <div class="row justify-content-center align-items-baseline g-2">
+        <div id="minutesValue" class="col-5 text-end timer-value">0</div>
+        <div class="col text-start timer-label">minutes</div>
+      </div>
+      <div class="row justify-content-center align-items-baseline g-2">
+        <div id="secondsValue" class="col-5 text-end timer-value">0</div>
+        <div class="col text-start timer-label">seconds</div>
+      </div>
+    </div>
+    <span class="label">Since 20 Decembre 2019 at 6 PM</span>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const startDate = new Date("2019-12-20T18:00:00Z");
+      const timerElement = document.getElementById("timer");
+      const yearsValueElement = document.getElementById("yearsValue");
+      const monthsValueElement = document.getElementById("monthsValue");
+      const daysValueElement = document.getElementById("daysValue");
+      const hoursValueElement = document.getElementById("hoursValue");
+      const minutesValueElement = document.getElementById("minutesValue");
+      const secondsValueElement = document.getElementById("secondsValue");
+
+      function calculateCalendarDifference(startDateValue, endDateValue) {
+        if (endDateValue < startDateValue) {
+          return { years: 0, months: 0, days: 0, hours: 0, minutes: 0, seconds: 0 };
+        }
+
+        let workingDate = new Date(startDateValue.getTime());
+
+        let totalYears = 0;
+        while (true) {
+          const nextYearDate = new Date(workingDate);
+          nextYearDate.setFullYear(nextYearDate.getFullYear() + 1);
+          if (nextYearDate <= endDateValue) { workingDate = nextYearDate; totalYears += 1; } else { break; }
+        }
+
+        let totalMonths = 0;
+        while (true) {
+          const nextMonthDate = new Date(workingDate);
+          nextMonthDate.setMonth(nextMonthDate.getMonth() + 1);
+          if (nextMonthDate <= endDateValue) { workingDate = nextMonthDate; totalMonths += 1; } else { break; }
+        }
+
+        let totalDays = 0;
+        while (true) {
+          const nextDayDate = new Date(workingDate);
+          nextDayDate.setDate(nextDayDate.getDate() + 1);
+          if (nextDayDate <= endDateValue) { workingDate = nextDayDate; totalDays += 1; } else { break; }
+        }
+
+        const remainingMilliseconds = endDateValue - workingDate;
+        const totalSecondsAll = Math.floor(remainingMilliseconds / 1000);
+        const totalHours = Math.floor(totalSecondsAll / 3600);
+        const totalMinutes = Math.floor((totalSecondsAll % 3600) / 60);
+        const totalSeconds = totalSecondsAll % 60;
+
+        return { years: totalYears, months: totalMonths, days: totalDays, hours: totalHours, minutes: totalMinutes, seconds: totalSeconds };
+      }
+
+      function updateElapsedTime() {
+        const nowDate = new Date();
+        const parts = calculateCalendarDifference(startDate, nowDate);
+
+        yearsValueElement.textContent = parts.years;
+        monthsValueElement.textContent = parts.months;
+        daysValueElement.textContent = parts.days;
+        hoursValueElement.textContent = parts.hours;
+        minutesValueElement.textContent = parts.minutes;
+        secondsValueElement.textContent = parts.seconds;
+
+        timerElement.setAttribute(
+          "aria-label",
+          `${parts.years} years, ${parts.months} months, ${parts.days} days, ${parts.hours} hours, ${parts.minutes} minutes, ${parts.seconds} seconds`
+        );
+      }
+
+      updateElapsedTime();
+      setInterval(updateElapsedTime, 1000);
+    })();
+  </script>
+</body>
+</html>
